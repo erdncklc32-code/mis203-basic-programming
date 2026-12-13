@@ -43,7 +43,7 @@ def make_report(menu, orders):
 
     if sold_items:
         best_code = max(sold_items, key=sold_items.get)
-        best_name = menu[best_code].name
+        best_name = menu[best_code].name if best_code in menu else best_code
         lines.append(f"Best seller: {best_name} ({sold_items[best_code]})")
     else:
         lines.append("Best seller: None")
