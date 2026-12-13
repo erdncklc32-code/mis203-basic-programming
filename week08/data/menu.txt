@@ -1,0 +1,6 @@
+C01|Americano|coffee|90|20
+C02|Latte|coffee|120|15
+C03|Cappuccino|coffee|110|12
+T01|Black Tea|tea|30|30
+T02|Green Tea|tea|40|20
+F01|Sandwich|food|150|10
