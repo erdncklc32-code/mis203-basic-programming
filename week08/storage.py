@@ -6,7 +6,7 @@ DATA = Path(__file__).resolve().parent / "data"
 
 
 def load_menu():
-    menu = []
+    menu = {}
     file = DATA / "menu.txt"
 
     with open(file, "r") as f:
@@ -26,7 +26,7 @@ def load_menu():
                 print(f"Skipped line {number}: {line.strip()}")
                 continue
 
-            if category not in CATEGORIES:
+            if category not in CATEGORIES or price < 0 or stock < 0:
                 print(f"Skipped line {number}: {line.strip()}")
                 continue
 
@@ -65,16 +65,19 @@ def load_orders():
             if len(parts) != 4:
                 continue
 
-            order_id, customer, items, total = parts
+            try:
+                order_id, customer, items, total = parts
+                item_dict = {}
 
-            item_dict = {}
-
-            for pair in items.split(","):
-                if ":" in pair:
+                for pair in items.split(","):
                     code, quantity = pair.split(":")
                     item_dict[code] = int(quantity)
 
-            orders.append((int(order_id), customer, item_dict, float(total)))
+                orders.append(
+                    (int(order_id), customer, item_dict, float(total))
+                )
+            except ValueError:
+                continue
 
     return orders
 
